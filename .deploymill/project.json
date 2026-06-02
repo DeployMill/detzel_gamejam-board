@@ -13,5 +13,13 @@
     "retries": 3,
     "intervalMs": 3000,
     "timeoutMs": 5000
-  }
+  },
+  "database": {
+    "provider": "neon"
+  },
+  "secrets": [
+    "BETTER_AUTH_SECRET",
+    "GOOGLE_CLIENT_SECRET",
+    "INGEST_API_KEY"
+  ]
 }
