@@ -18,5 +18,10 @@ COPY --from=build /app/node_modules ./node_modules
 # deploy no-op. Copying from the context keys the layer on the source content.
 COPY package.json ./package.json
 COPY src ./src
+COPY scripts ./scripts
+COPY migrations ./migrations
 EXPOSE 3000
-CMD ["node", "src/index.js"]
+# Run DB migrations before serving traffic. If migrations fail the container
+# exits and the deploy is marked failed — an app with a half-applied schema
+# should not serve. node-pg-migrate is idempotent, so this is safe every boot.
+CMD ["sh", "-c", "node scripts/migrate.js && node src/index.js"]
